@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receptari Tradicional d'Alforja i el Baix Camp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FAF6F0;
+            --card-bg: #FFFFFF;
+            --text-dark: #2C2520;
+            --text-muted: #685D54;
+            --accent-terracotta: #B84A27;
+            --accent-olive: #556B2F;
+            --accent-gold: #D49A3A;
+            --border-light: #E6DDD0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.65;
+        }
+
+        /* Capçalera */
+        header {
+            background: linear-gradient(135deg, #3A2E26 0%, #594436 100%);
+            color: #FAF6F0;
+            text-align: center;
+            padding: 3.5rem 1.5rem 3rem;
+            border-bottom: 5px solid var(--accent-terracotta);
+        }
+
+        .subtitle-top {
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        header h1 {
+            font-family: 'Lora', serif;
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        header p {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: #E5DCD2;
+        }
+
+        /* Barra d'eines: Cercador, Filtres i Impressió */
+        .toolbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .toolbar-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .search-box {
+            flex: 1 1 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.6rem 1rem 0.6rem 2.4rem;
+            border: 1px solid #D5C9B8;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-terracotta);
+            background-color: #FFF;
+            box-shadow: 0 0 0 3px rgba(184, 74, 39, 0.12);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .btn-filter {
+            background-color: var(--bg-cream);
+            border: 1px solid var(--border-light);
+            color: var(--text-dark);
+            padding: 0.5rem 0.95rem;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-filter:hover {
+            border-color: var(--accent-terracotta);
+        }
+
+        .btn-filter.active {
+            background-color: var(--accent-terracotta);
+            color: #FFF;
+            border-color: var(--accent-terracotta);
+        }
+
+        .btn-print-all {
+            background-color: var(--text-dark);
+            color: #FAF6F0;
+            border: none;
+            padding: 0.55rem 1.1rem;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-print-all:hover {
+            background-color: var(--accent-olive);
+        }
+
+        /* Contenidor principal */
+        main {
+            max-width: 960px;
+            margin: 2.2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .intro-box {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--accent-olive);
+            padding: 1.4rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .intro-box h2 {
+            font-family: 'Lora', serif;
+            color: var(--accent-olive);
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px dashed #CBBBA8;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Targetes de recepta */
+        .recipe-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 3.5rem;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 8px 25px rgba(44, 37, 32, 0.05);
+            scroll-margin-top: 90px;
+        }
+
+        .card-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .recipe-badge {
+            display: inline-block;
+            background-color: var(--accent-terracotta);
+            color: #FFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        .recipe-badge.olive {
+            background-color: var(--accent-olive);
+        }
+
+        .recipe-badge.sweet {
+            background-color: var(--accent-gold);
+            color: #2C2520;
+        }
+
+        .btn-print-single {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            border: 1px solid var(--border-light);
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: all 0.2s;
+        }
+
+        .btn-print-single:hover {
+            background-color: var(--accent-terracotta);
+            color: #FFF;
+            border-color: var(--accent-terracotta);
+        }
+
+        /* Espai de la fotografia */
+        .photo-wrapper {
+            width: 100%;
+            height: 460px;
+            background-color: #EFE8DD;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border: 2px dashed #CBBBA8;
+            margin: 1rem;
+            height: calc(100% - 2rem);
+            border-radius: 12px;
+        }
+
+        .photo-placeholder span {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .photo-placeholder code {
+            background: #E2D7C7;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-top: 0.4rem;
+        }
+
+        .recipe-content {
+            padding: 2.2rem;
+        }
+
+        .recipe-header h2 {
+            font-family: 'Lora', serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .recipe-desc {
+            color: var(--text-muted);
+            font-style: italic;
+            font-family: 'Lora', serif;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Metadades */
+        .recipe-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            padding: 1rem 1.25rem;
+            background-color: var(--bg-cream);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item strong {
+            color: var(--accent-terracotta);
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Graella d'ingredients i elaboració */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .recipe-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            .photo-wrapper {
+                height: 280px;
+            }
+            .recipe-content {
+                padding: 1.5rem;
+            }
+        }
+
+        .ingredients-box h3, .steps-box h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-light);
+            color: var(--text-dark);
+        }
+
+        .ingredients-list {
+            list-style: none;
+        }
+
+        .ingredients-list li {
+            padding: 0.45rem 0;
+            border-bottom: 1px dashed var(--border-light);
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .ingredients-list li::before {
+            content: "•";
+            color: var(--accent-terracotta);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .steps-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            margin-bottom: 1.2rem;
+            padding-left: 2.4rem;
+            position: relative;
+            font-size: 0.98rem;
+        }
+
+        .steps-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0.1rem;
+            width: 1.7rem;
+            height: 1.7rem;
+            background-color: var(--accent-terracotta);
+            color: #FFF;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Consell local */
+        .local-tip {
+            margin-top: 2rem;
+            background-color: #F4EFE6;
+            border-radius: 10px;
+            padding: 1.1rem 1.4rem;
+            font-size: 0.92rem;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .local-tip strong {
+            color: #8A5A10;
+        }
+
+        /* Peu de pàgina */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background-color: #2C2520;
+            color: #B8ADA3;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer strong {
+            color: #FAF6F0;
+        }
+
+        /* Estils d'impressió */
+        @media print {
+            .toolbar, .btn-print-single, .no-results {
+                display: none !important;
+            }
+            body {
+                background: #FFF;
+            }
+            main {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+            .recipe-card {
+                box-shadow: none;
+                border: 1px solid #CCC;
+                page-break-inside: avoid;
+                break-inside: avoid;
+                margin-bottom: 2rem;
+            }
+            header {
+                background: #3A2E26 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 2rem 1rem;
+            }
+            .photo-wrapper {
+                height: 320px !important;
+            }
+            body.printing-single header,
+            body.printing-single .intro-box,
+            body.printing-single footer {
+                display: none !important;
+            }
+            body.printing-single .recipe-card:not(.print-target) {
+                display: none !important;
+            }
+            body.printing-single .recipe-card.print-target {
+                border: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="subtitle-top">Memòria Gastronòmica · Baix Camp</span>
+        <h1>Receptari Tradicional d'Alforja</h1>
+        <p>Un recull dels plats més emblemàtics del nostre poble i de la comarca: cuina de pagès, de muntanya i de mar, on l'oli d'oliva verge extra, l'avellana i els productes de la terra són els grans protagonistes.</p>
+    </header>
+
+    <div class="toolbar">
+        <div class="toolbar-inner">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cerca plat o ingredient (ex. tonyina, avellana, cireres)...">
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="btn-filter active" data-filter="all">Totes (6)</button>
+                <button class="btn-filter" data-filter="salat">Plats salats</button>
+                <button class="btn-filter" data-filter="dolc">Postres i dolços</button>
+            </div>
+
+            <button class="btn-print-all" onclick="printAllRecipes()" title="Imprimeix tot el receptari o guarda'l en PDF">
+                🖨️ Imprimir receptari
+            </button>
+        </div>
+    </div>
+
+    <main>
+        <section class="intro-box">
+            <h2>Els sabors de la nostra terra</h2>
+            <p>Situat als peus de la serra de Prades i obert a la plana del Baix Camp, Alforja conserva una cuina autèntica i sense presses. Aquest receptari reuneix des del famós <strong>Pataco</strong> —plat insígnia del poble— fins a les elaboracions més estimades dels forns i les llars de la comarca.</p>
+        </section>
+
+        <div id="noResults" class="no-results">
+            <h3>No s'ha trobat cap recepta amb aquests criteris</h3>
+            <p style="margin-top: 0.5rem;">Prova de cercar un altre ingredient o torna a seleccionar "Totes".</p>
+        </div>
+
+        <!-- RECEPTA 1: PATACO -->
+        <article id="pataco" class="recipe-card" data-category="salat">
+            <div class="photo-wrapper">
+                <img src="imatges/pataco.jpg" alt="El Pataco d'Alforja" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    <span>🍲</span>
+                    <strong>Desa la foto del Pataco d'Alforja a:</strong>
+                    <code>imatges/pataco.jpg</code>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <div class="card-top-bar">
+                    <span class="recipe-badge">Plat Estrella d'Alforja</span>
+                    <button class="btn-print-single" onclick="printSingleRecipe('pataco')">🖨️ Imprimir aquesta fitxa</button>
+                </div>
+                <div class="recipe-header">
+                    <h2>El Pataco d'Alforja</h2>
+                    <p class="recipe-desc">El guisat tradicional per excel·lència del poble, protagonista de la festa gastronòmica d'agost, que combina el mar i la muntanya en una cassola de fang.</p>
+                </div>
+
+                <div class="recipe-meta">
+                    <div class="meta-item"><strong>Racions</strong> 4 persones</div>
+                    <div class="meta-item"><strong>Temps</strong> 1 h 15 min (+ remull)</div>
+                    <div class="meta-item"><strong>Dificultat</strong> Mitjana</div>
+                </div>
+
+                <div class="recipe-grid">
+                    <div class="ingredients-box">
+                        <h3>Ingredients</h3>
+                        <ul class="ingredients-list">
+                            <li>400 g de tonyina salada dessalada (ganyims)</li>
+                            <li>700 g de patates noves</li>
+                            <li>1 carbassó mitjà</li>
+                            <li>24 caragols nets i enganyats (opcional, però molt típic)</li>
+                            <li>2 cebes grosses i 3 tomàquets madurs</li>
+                            <li>1 copeta de vi ranci o vi blanc sec</li>
+                            <li>Aigua o brou suau de peix</li>
+                            <li>Oli d'oliva verge extra d'Alforja i sal</li>
+                            <li><strong>Per a la picada:</strong> 12 avellanes torrades, 8 ametlles torrades, 2 grans d'all, julivert i 1 llesqueta de pa fregit</li>
+                        </ul>
+                    </div>
+
+                    <div class="steps-box">
+                        <h3>Elaboració</h3>
+                        <ol class="steps-list">
+                            <li><strong>Dessalat:</strong> Posa la tonyina en remull amb aigua freda 24 hores abans, canviant l'aigua 3 vegades perquè perdi l'excés de sal. Escorre-la i talla-la a daus regulars.</li>
+                            <li><strong>El sofregit:</strong> En una cassola de fang amb un bon raig d'oli d'oliva, sofregeix la ceba picada ben fina a foc lent fins que quedi rossa. Afegeix-hi el tomàquet ratllat i deixa que es concentri fins a obtenir una confitura.</li>
+                            <li><strong>El guisat:</strong> Incorpora els daus de tonyina i dona'ls un parell de voltes. Tira-hi el vi ranci i deixa que s'evapori l'alcohol.</li>
+                            <li><strong>Patates i verdura:</strong> Pela i esqueixa les patates (trencant-les perquè deixin anar el midó), talla el carbassó a daus i afegeix-ho tot a la cassola juntament amb els caragols ja bullits. Cobreix-ho just arran d'aigua o brou calent.</li>
+                            <li><strong>La picada final:</strong> Quan faltin 10 minuts perquè les patates estiguin cuites, pica al morter les avellanes, les ametlles, l'all, el julivert i el pa fregit. Desfés la picada amb una mica de suc de la cassola, aboca-la al guisat, sacseja suaument la cassola i deixa-ho fer xup-xup 5 minuts més.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="local-tip">
+                    <strong>💡 Consell del poble:</strong> El Pataco millora moltíssim si es deixa reposar un parell d'hores abans de servir-lo. A Alforja és tradició acompanyar-lo amb un bon pa de pagès per sucar la salsa espessa de l'avellana.
+                </div>
+            </div>
+        </article>
+
+        <!-- RECEPTA 2: COCA EN RECAPTE -->
+        <article id="coca-recapte" class="recipe-card" data-category="salat">
+            <div class="photo-wrapper">
+                <img src="imatges/coca-recapte.jpg" alt="Coca en recapte amb llonganissa d'Alforja" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    <span>🥖</span>
+                    <strong>Desa la foto de la Coca en recapte a:</strong>
+                    <code>imatges/coca-recapte.jpg</code>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <div class="card-top-bar">
+                    <span class="recipe-badge olive">Forn Tradicional</span>
+                    <button class="btn-print-single" onclick="printSingleRecipe('coca-recapte')">🖨️ Imprimir aquesta fitxa</button>
+                </div>
+                <div class="recipe-header">
+                    <h2>Coca en recapte amb llonganissa d'Alforja</h2>
+                    <p class="recipe-desc">Una massa fina, cruixent i plena d'oli d'oliva coronada amb escalivada feta al caliu i el toc inconfusible de la llonganissa del poble.</p>
+                </div>
+
+                <div class="recipe-meta">
+                    <div class="meta-item"><strong>Racions</strong> 2 coques allargades</div>
+                    <div class="meta-item"><strong>Temps</strong> 1 h 30 min</div>
+                    <div class="meta-item"><strong>Dificultat</strong> Fàcil</div>
+                </div>
+
+                <div class="recipe-grid">
+                    <div class="ingredients-box">
+                        <h3>Ingredients</h3>
+                        <ul class="ingredients-list">
+                            <li>500 g de farina de força</li>
+                            <li>220 ml d'aigua tèbia</li>
+                            <li>100 ml d'oli d'oliva verge extra</li>
+                            <li>15 g de llevat fresc de forner</li>
+                            <li>10 g de sal</li>
+                            <li><strong>Pel recapte:</strong> 2 pebrots vermells, 2 albergínies, 1 ceba grossa, 4 trossos de llonganissa fresca d'Alforja (o arengades) i grans d'all</li>
+                        </ul>
+                    </div>
+
+                    <div class="steps-box">
+                        <h3>Elaboració</h3>
+                        <ol class="steps-list">
+                            <li><strong>L'escalivada:</strong> Escaliveu els pebrots, les albergínies i la ceba al forn (a 200 °C uns 45 minuts) o a la brasa. Deixeu-los refredar tapats perquè suïn, peleu-los i talleu-los a tires llargues.</li>
+                            <li><strong>La massa:</strong> Dissoleu el llevat en l'aigua tèbia. En un bol gran, barregeu la farina amb la sal, afegiu-hi l'aigua amb el llevat i l'oli d'oliva. Amasseu fins obtenir una massa elàstica i fina. Deixeu-la reposar tapada 45 minuts.</li>
+                            <li><strong>Muntatge:</strong> Dividiu la massa en dues parts i estireu-les ben primes sobre una safata de forn untada amb oli. Repartiu l'escalivada per sobre sense arribar a les vores.</li>
+                            <li><strong>Enfornat:</strong> Col·loqueu la llonganissa crua oberta per la meitat (o les arengades netes) sobre la verdura, tireu-hi un bon raig d'oli d'oliva i una mica de sal. Enforneu a 210 °C durant uns 20-25 minuts fins que les vores estiguin ben rosses.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="local-tip">
+                    <strong>💡 Variant de temporada:</strong> A la tardor i a l'hivern, també és molt habitual posar-hi arengada de costa (prèviament embolicada amb paper de diari i aixafada al marc de la porta, com es feia antigament) o sardina salada.
+                </div>
+            </div>
+        </article>
+
+        <!-- RECEPTA 3: TRUITA DE FESOLS I BACALLÀ -->
+        <article id="truita-fesols" class="recipe-card" data-category="salat">
+            <div class="photo-wrapper">
+                <img src="imatges/truita-fesols.jpg" alt="Truita de fesols amb bacallà" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    <span>🍳</span>
+                    <strong>Desa la foto de la Truita de fesols a:</strong>
+                    <code>imatges/truita-fesols.jpg</code>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <div class="card-top-bar">
+                    <span class="recipe-badge olive">Esmorzar de Forquilla</span>
+                    <button class="btn-print-single" onclick="printSingleRecipe('truita-fesols')">🖨️ Imprimir aquesta fitxa</button>
+                </div>
+                <div class="recipe-header">
+                    <h2>Truita de fesols amb bacallà</h2>
+                    <p class="recipe-desc">Un clàssic contundent de la cuina de pagès del Baix Camp, ideal per als dies de feina al tros o per a un bon esmorzar de diumenge.</p>
+                </div>
+
+                <div class="recipe-meta">
+                    <div class="meta-item"><strong>Racions</strong> 4 persones</div>
+                    <div class="meta-item"><strong>Temps</strong> 25 minuts</div>
+                    <div class="meta-item"><strong>Dificultat</strong> Fàcil</div>
+                </div>
+
+                <div class="recipe-grid">
+                    <div class="ingredients-box">
+                        <h3>Ingredients</h3>
+                        <ul class="ingredients-list">
+                            <li>6 ous de pagès</li>
+                            <li>250 g de fesols blancs cuits (mongetes seques)</li>
+                            <li>150 g de bacallà dessalat i esqueixat</li>
+                            <li>2 grans d'all tendre o sec</li>
+                            <li>Un grapat de julivert fresc picat</li>
+                            <li>Oli d'oliva verge extra i sal (amb cura pel bacallà)</li>
+                        </ul>
+                    </div>
+
+                    <div class="steps-box">
+                        <h3>Elaboració</h3>
+                        <ol class="steps-list">
+                            <li><strong>Saltejat inicial:</strong> En una paella amb un bon raig d'oli d'oliva, daureu suaument els alls laminats. Afegiu-hi el bacallà esqueixat i ben escorregut, i doneu-li un parell de voltes ràpides.</li>
+                            <li><strong>Els fesols:</strong> Incorporeu els fesols cuits i el julivert picat. Saltegeu-ho tot plegat durant 3 minuts perquè els fesols agafin el gust de l'all i el bacallà.</li>
+                            <li><strong>Quallar la truita:</strong> Bateu els ous en un bol, barregeu-hi el contingut de la paella i rectifiqueu de sal si cal. Torneu-ho a abocar a la paella calenta i qualleu la truita al vostre gust, girant-la amb l'ajuda d'un plat perquè quedi sucosa per dins.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="local-tip">
+                    <strong>💡 Variant local:</strong> A moltes cases d'Alforja i de la comarca, aquesta mateixa truita es prepara substituint el bacallà per <strong>baldana de ceba</strong> esmicolada i passada per la paella.
+                </div>
+            </div>
+        </article>
+
+        <!-- RECEPTA 4: ESCAROLA AMB ROMESCO -->
+        <article id="romesco" class="recipe-card" data-category="salat">
+            <div class="photo-wrapper">
+                <img src="imatges/romesco.jpg" alt="Escarola amb salsa Romesco" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    <span>🥗</span>
+                    <strong>Desa la foto de l'Escarola amb Romesco a:</strong>
+                    <code>imatges/romesco.jpg</code>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <div class="card-top-bar">
+                    <span class="recipe-badge">Identitat del Baix Camp</span>
+                    <button class="btn-print-single" onclick="printSingleRecipe('romesco')">🖨️ Imprimir aquesta fitxa</button>
+                </div>
+                <div class="recipe-header">
+                    <h2>Escarola amb salsa Romesco</h2>
+                    <p class="recipe-desc">L'amanida d'hivern per excel·lència a la comarca, on l'avellana del Baix Camp i la nyora escalivada fan màgia al morter.</p>
+                </div>
+
+                <div class="recipe-meta">
+                    <div class="meta-item"><strong>Racions</strong> 4 persones</div>
+                    <div class="meta-item"><strong>Temps</strong> 40 minuts</div>
+                    <div class="meta-item"><strong>Dificultat</strong> Mitjana</div>
+                </div>
+
+                <div class="recipe-grid">
+                    <div class="ingredients-box">
+                        <h3>Ingredients</h3>
+                        <ul class="ingredients-list">
+                            <li>1 escarola rissada ben fresca</li>
+                            <li>200 g de bacallà esqueixat dessalat</li>
+                            <li>100 g de tonyina en oli d'oliva</li>
+                            <li>2 arengades netes (o anxoves)</li>
+                            <li>Un grapat d'olives arbequines</li>
+                            <li><strong>Per al romesco:</strong> 2 nyores remullades, 1 cap d'alls escalivat, 2 tomàquets madurs escalivats, 15 avellanes torrades, 15 ametlles torrades, 1 llesqueta de pa fregit, 150 ml d'oli d'oliva verge extra, 2 cullerades de vinagre de vi i sal</li>
+                        </ul>
+                    </div>
+
+                    <div class="steps-box">
+                        <h3>Elaboració</h3>
+                        <ol class="steps-list">
+                            <li><strong>La picada al morter:</strong> Peleu les avellanes i les ametlles i piqueu-les ben fines al morter amb un pessic de sal, la polpa raspada de les nyores hidratades i el pa fregit.</li>
+                            <li><strong>Els escalivats:</strong> Afegiu al morter els grans d'all escalivats i pelats i els tomàquets escalivats (sense pell ni llavors). Treballeu-ho fins a formar una pasta homogènia.</li>
+                            <li><strong>Emulsionar:</strong> Aneu incorporant l'oli d'oliva a poc a poc sense deixar de remenar amb la mà de morter perquè lligui bé, i acabeu-ho amb el vinagre al gust.</li>
+                            <li><strong>Muntatge del plat:</strong> Renteu i escorreu molt bé l'escarola. Barregeu-la en un bol amb part de la salsa romesco perquè s'impregni cada fulla. Serviu-la als plats i decoreu-la per sobre amb el bacallà, la tonyina, les arengades, les olives arbequines i una cullerada extra de salsa.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="local-tip">
+                    <strong>💡 El secret de l'avellana:</strong> Al Baix Camp és imprescindible fer servir avellana torrada de la nostra denominació d'origen (varietat negreta), que li dona una dolçor i aroma inigualables.
+                </div>
+            </div>
+        </article>
+
+        <!-- RECEPTA 5: MENJAR BLANC -->
+        <article id="menjar-blanc" class="recipe-card" data-category="dolc">
+            <div class="photo-wrapper">
+                <img src="imatges/menjar-blanc.jpg" alt="Menjar blanc del Baix Camp" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    <span>🍮</span>
+                    <strong>Desa la foto del Menjar blanc a:</strong>
+                    <code>imatges/menjar-blanc.jpg</code>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <div class="card-top-bar">
+                    <span class="recipe-badge sweet">Postres Històriques</span>
+                    <button class="btn-print-single" onclick="printSingleRecipe('menjar-blanc')">🖨️ Imprimir aquesta fitxa</button>
+                </div>
+                <div class="recipe-header">
+                    <h2>Menjar blanc del Baix Camp</h2>
+                    <p class="recipe-desc">Una crema fina i delicada d'origen medieval, feta amb llet d'ametlla natural, pell de llimona i canyella. Les postres més emblemàtiques de la comarca.</p>
+                </div>
+
+                <div class="recipe-meta">
+                    <div class="meta-item"><strong>Racions</strong> 6 cassoletes</div>
+                    <div class="meta-item"><strong>Temps</strong> 35 minuts (+ repòs)</div>
+                    <div class="meta-item"><strong>Dificultat</strong> Mitjana</div>
+                </div>
+
+                <div class="recipe-grid">
+                    <div class="ingredients-box">
+                        <h3>Ingredients</h3>
+                        <ul class="ingredients-list">
+                            <li>250 g d'ametlla crua pelada i molta ben fina</li>
+                            <li>1 litre d'aigua mineral</li>
+                            <li>180 g de sucre blanc</li>
+                            <li>60 g de midó de blat de moro (Maizena)</li>
+                            <li>La pell d'1 llimona (només la part groga)</li>
+                            <li>1 canonet de canyella en branca</li>
+                            <li>Canyella en pols per decorar</li>
+                        </ul>
+                    </div>
+
+                    <div class="steps-box">
+                        <h3>Elaboració</h3>
+                        <ol class="steps-list">
+                            <li><strong>La llet d'ametlla:</strong> Posa l'ametlla molta en un bol amb l'aigua tèbia i deixa-ho macerar 1 hora. Després, passa-ho pel túrmix i cola-ho per un drap de cotó fi (o colador de tela) prement ben fort per extreure tota la llet d'ametlla.</li>
+                            <li><strong>Aromatitzar:</strong> Reserva un got d'aquesta llet freda. Posa la resta al foc en un cassó amb el sucre, la pell de llimona i la branca de canyella fins que arrenqui el bull.</li>
+                            <li><strong>Espessir:</strong> Dissol el midó de blat de moro en el got de llet freda que havies reservat perquè no faci grumolls. Retira la llimona i la canyella del cassó, abaixa el foc i aboca-hi la barreja de midó sense deixar de remenar amb unes varetes.</li>
+                            <li><strong>Repòs:</strong> Cou-ho a foc molt suau uns 5-8 minuts fins que espessisca com una crema fina. Reparteix-ho en cassoletes de fang individuals, deixa-ho refredar a la nevera i empolvora-ho amb canyella abans de servir.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="local-tip">
+                    <strong>💡 Tradició de Quaresma:</strong> Com que no porta llet d'origen animal ni ous, el Menjar Blanc era antigament les postres estrella dels dies de dejuni de Quaresma a tot el Baix Camp.
+                </div>
+            </div>
+        </article>
+
+        <!-- RECEPTA 6: COCA AMB CIRERES -->
+        <article id="coca-cireres" class="recipe-card" data-category="dolc">
+            <div class="photo-wrapper">
+                <img src="imatges/coca-cireres.jpg" alt="Coca amb cireres de la comarca" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    <span>🍒</span>
+                    <strong>Desa la foto de la Coca amb cireres a:</strong>
+                    <code>imatges/coca-cireres.jpg</code>
+                </div>
+            </div>
+            <div class="recipe-content">
+                <div class="card-top-bar">
+                    <span class="recipe-badge sweet">Dolç de Primavera i Festa</span>
+                    <button class="btn-print-single" onclick="printSingleRecipe('coca-cireres')">🖨️ Imprimir aquesta fitxa</button>
+                </div>
+                <div class="recipe-header">
+                    <h2>Coca amb cireres</h2>
+                    <p class="recipe-desc">Una massa tendra i esponjosa perfumada amb matafaluga, coronada amb cireres fresques que deixen anar el seu suc dolç al forn.</p>
+                </div>
+
+                <div class="recipe-meta">
+                    <div class="meta-item"><strong>Racions</strong> 8 porcions</div>
+                    <div class="meta-item"><strong>Temps</strong> 2 hores (amb llevat)</div>
+                    <div class="meta-item"><strong>Dificultat</strong> Mitjana</div>
+                </div>
+
+                <div class="recipe-grid">
+                    <div class="ingredients-box">
+                        <h3>Ingredients</h3>
+                        <ul class="ingredients-list">
+                            <li>400 g de farina de força</li>
+                            <li>2 ous mitjans</li>
+                            <li>80 g de sucre (+ sucre extra per empolvorar)</li>
+                            <li>75 ml d'oli d'oliva suau o mantega fosa</li>
+                            <li>100 ml de llet tèbia</li>
+                            <li>20 g de llevat fresc de forner</li>
+                            <li>1 culleradeta de matafaluga (llavors d'anís) i ratlladura de llimona</li>
+                            <li>400 g de cireres negres madures (rentades i sense cua)</li>
+                            <li>Un rajolí d'anís dolç</li>
+                        </ul>
+                    </div>
+
+                    <div class="steps-box">
+                        <h3>Elaboració</h3>
+                        <ol class="steps-list">
+                            <li><strong>La massa brioixada:</strong> Desfés el llevat en la llet tèbia. Barreja en un bol la farina, el sucre, els ous batuts, la ratlladura de llimona, la matafaluga i la llet. Amassa-ho bé i, al final, afegeix-hi l'oli a poc a poc fins que s'integri del tot.</li>
+                            <li><strong>Primer repòs:</strong> Fes una bola amb la massa, tapa-la amb un drap humit i deixa-la llevar en un lloc càlid durant 1 hora fins que dobli el volum.</li>
+                            <li><strong>Formar la coca:</strong> Estira la massa sobre una safata folrada amb paper de forn donant-li forma ovalada d'uns 2 cm de gruix. Deixa-la llevar 30 minuts més.</li>
+                            <li><strong>Enfornat:</strong> Enfonsa lleugerament les cireres repartides per tota la superfície, tira-hi sucre generosament per sobre i enforna a 180 °C durant 20-25 minuts. Tot just treure-la del forn, ruixa-la amb un fil d'anís dolç.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="local-tip">
+                    <strong>💡 Nota pràctica:</strong> Les cireres es posen senceres amb pinyol perquè no deixin anar massa aigua i no estovin la massa, així que cal avisar els comensals abans de fer la primera mossegada!
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p><strong>Receptari Tradicional d'Alforja i el Baix Camp</strong> · Patrimoni gastronòmic local</p>
+        <p style="margin-top: 0.4rem; font-size: 0.8rem;">Esborrany preparat per conservar i compartir la cuina de casa nostra.</p>
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.btn-filter');
+        const recipeCards = document.querySelectorAll('.recipe-card');
+        const noResultsMsg = document.getElementById('noResults');
+
+        let currentCategory = 'all';
+
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function filterRecipes() {
+            const searchTerm = normalizeText(searchInput.value.trim());
+            let visibleCount = 0;
+
+            recipeCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const cardText = normalizeText(card.textContent);
+
+                const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                const matchesSearch = (searchTerm === '' || cardText.includes(searchTerm));
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', filterRecipes);
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-filter');
+                filterRecipes();
+            });
+        });
+
+        function printAllRecipes() {
+            document.body.classList.remove('printing-single');
+            recipeCards.forEach(c => c.classList.remove('print-target'));
+            window.print();
+        }
+
+        function printSingleRecipe(recipeId) {
+            const targetCard = document.getElementById(recipeId);
+            if (!targetCard) return;
+
+            document.body.classList.add('printing-single');
+            recipeCards.forEach(c => c.classList.remove('print-target'));
+            targetCard.classList.add('print-target');
+
+            window.print();
+        }
+
+        window.addEventListener('afterprint', () => {
+            document.body.classList.remove('printing-single');
+            recipeCards.forEach(c => c.classList.remove('print-target'));
+        });
+    </script>
+
+</body>
+</html>
